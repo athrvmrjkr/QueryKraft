@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QueryKraft Exercise Set",
+  "description": "Schema for interactive SQL exercises powered by in-browser WASM engines.",
+  "type": "object",
+  "required": ["lessonId", "engine", "datasetName", "setupSql", "exercises"],
+  "properties": {
+    "lessonId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "engine": {
+      "type": "string",
+      "enum": ["postgres", "sqlite", "duckdb"]
+    },
+    "datasetName": {
+      "type": "string"
+    },
+    "setupSql": {
+      "type": "string",
+      "description": "DDL and seed INSERT statements executed to initialize the sandbox."
+    },
+    "exercises": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "difficulty", "prompt", "starterSql", "solutionSql", "orderMatters"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "difficulty": {
+            "type": "string",
+            "enum": ["beginner", "intermediate", "advanced"]
+          },
+          "prompt": { "type": "string" },
+          "starterSql": { "type": "string" },
+          "solutionSql": { "type": "string" },
+          "orderMatters": { "type": "boolean" },
+          "hints": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "explanation": { "type": "string" }
+        }
+      }
+    }
+  }
+}

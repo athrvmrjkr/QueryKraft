@@ -1,0 +1,101 @@
+{
+  "version": "1.0.0",
+  "tracks": [
+    {
+      "id": "00-sql-ecosystem",
+      "number": "00",
+      "title": "SQL Ecosystem, Dialects & Tooling",
+      "description": "OLTP vs. OLAP, Postgres vs. MySQL vs. SQLite vs. DuckDB vs. Cloud Warehouses, and how to pick the right stack.",
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "01-core-sql",
+      "number": "01",
+      "title": "Core SQL Foundations",
+      "description": "Filtering, sorting, NULL three-valued logic, and essential scalar functions.",
+      "status": "active",
+      "lessons": [
+        {
+          "id": "01-filtering-and-null-logic",
+          "slug": "01-core-sql/01-filtering-and-null-logic",
+          "title": "Filtering & Three-Valued NULL Logic",
+          "estimatedMinutes": 15,
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "02-aggregations-and-joins",
+      "number": "02",
+      "title": "Aggregations & Relational Joins",
+      "description": "GROUP BY, HAVING, conditional aggregation, and relational JOIN patterns without row-multiplication bugs.",
+      "status": "active",
+      "lessons": [
+        {
+          "id": "01-relational-joins-and-traps",
+          "slug": "02-aggregations-and-joins/01-relational-joins-and-traps",
+          "title": "Relational JOINs & Anti-Join Traps",
+          "estimatedMinutes": 20,
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "03-advanced-sql",
+      "number": "03",
+      "title": "Advanced SQL",
+      "description": "CTEs, Recursive CTEs, Window Functions, LATERAL joins, and ROLLUP/CUBE.",
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "04-theory-diagrams-normalization",
+      "number": "04",
+      "title": "Diagrams, Normalization & ACID Theory",
+      "description": "ERDs, DFDs, Sequence Diagrams, 1NF–6NF/BCNF/DKNF hands-on refactoring, Isolation Levels, and Locks.",
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "05-performance-and-internals",
+      "number": "05",
+      "title": "Performance, Indexing & Internals",
+      "description": "Heap pages, B-Tree/GIN/GiST indexes, EXPLAIN (ANALYZE, BUFFERS), sargable queries, and partitioning.",
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "06-analytics-with-sql",
+      "number": "06",
+      "title": "Analytics with SQL",
+      "description": "Star Schemas, Cohort Retention, Funnels, RFM Segmentation, Gaps & Islands, and DuckDB workflows.",
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "07-modern-ai-and-sql",
+      "number": "07",
+      "title": "Modern AI & SQL",
+      "description": "JSONB, Full-Text Search, pgvector Hybrid Search, LLM Eval Analytics, and Text-to-SQL guardrails.",
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "08-case-studies",
+      "number": "08",
+      "title": "Company Case Studies & Large-DB Labs",
+      "description": "Real engineering stories on scaling Postgres, zero-downtime migrations, and large-dataset slow-query labs.",
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "09-sql-games",
+      "number": "09",
+      "title": "SQL Games Arcade",
+      "description": "Original SQL Murder Mystery, FinTech fraud traces, outage forensics, and index speedruns.",
+      "status": "planned",
+      "lessons": []
+    }
+  ]
+}

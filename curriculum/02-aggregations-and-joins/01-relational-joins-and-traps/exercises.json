@@ -1,0 +1,36 @@
+{
+  "lessonId": "01-relational-joins-and-traps",
+  "engine": "postgres",
+  "datasetName": "retail_mini",
+  "setupSql": "CREATE TABLE customers (\n  customer_id INT PRIMARY KEY,\n  full_name TEXT NOT NULL,\n  country TEXT NOT NULL\n);\n\nCREATE TABLE orders (\n  order_id INT PRIMARY KEY,\n  customer_id INT NOT NULL REFERENCES customers(customer_id),\n  status TEXT NOT NULL,\n  total_cents INT NOT NULL\n);\n\nINSERT INTO customers (customer_id, full_name, country) VALUES\n  (1, 'Aarav Mehta', 'IN'),\n  (2, 'Elena Rostova', 'DE'),\n  (3, 'Marcus Vance', 'US'),\n  (4, 'Sora Takahashi', 'JP');\n\nINSERT INTO orders (order_id, customer_id, status, total_cents) VALUES\n  (501, 1, 'paid', 4500),\n  (502, 1, 'paid', 7200),\n  (503, 2, 'cancelled', 3100),\n  (504, 3, 'paid', 9800);",
+  "exercises": [
+    {
+      "id": "anti-join-dormant-customers",
+      "title": "Find Customers With Zero Orders",
+      "difficulty": "beginner",
+      "prompt": "Using a `LEFT JOIN` anti-join, return `customer_id` and `full_name` for customers who have never placed any order. Sort by `customer_id` ascending.",
+      "starterSql": "SELECT c.customer_id, c.full_name\nFROM customers c\n-- Add LEFT JOIN and NULL check\nORDER BY c.customer_id ASC;",
+      "solutionSql": "SELECT c.customer_id, c.full_name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.order_id IS NULL\nORDER BY c.customer_id ASC;",
+      "orderMatters": true,
+      "hints": [
+        "Join `customers` to `orders` using `LEFT JOIN` on `customer_id`.",
+        "Keep only rows where `o.order_id IS NULL`."
+      ],
+      "explanation": "A `LEFT JOIN` preserves unmatched rows from the left table (`customers`), allowing `WHERE o.order_id IS NULL` to isolate dormant accounts."
+    },
+    {
+      "id": "preserve-left-join-paid-count",
+      "title": "Count Paid Orders Without Dropping Customers",
+      "difficulty": "intermediate",
+      "prompt": "Return `customer_id`, `full_name`, and `paid_order_count` (0 if none) for **every** customer. Only count orders where `status = 'paid'`. Sort by `customer_id` ascending.",
+      "starterSql": "SELECT\n  c.customer_id,\n  c.full_name,\n  COUNT(o.order_id) AS paid_order_count\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nGROUP BY c.customer_id, c.full_name\nORDER BY c.customer_id ASC;",
+      "solutionSql": "SELECT\n  c.customer_id,\n  c.full_name,\n  COUNT(o.order_id) AS paid_order_count\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.customer_id\n  AND o.status = 'paid'\nGROUP BY c.customer_id, c.full_name\nORDER BY c.customer_id ASC;",
+      "orderMatters": true,
+      "hints": [
+        "Notice Elena only has a `'cancelled'` order, and Sora has no orders—both must appear with `paid_order_count = 0`.",
+        "Put `AND o.status = 'paid'` inside the `ON` clause (not `WHERE`), and count `o.order_id` rather than `*`."
+      ],
+      "explanation": "Filtering the right table inside `ON` prevents the `LEFT JOIN` from silently degrading into an `INNER JOIN`, and `COUNT(o.order_id)` ignores NULLs so unmatched customers get `0`."
+    }
+  ]
+}

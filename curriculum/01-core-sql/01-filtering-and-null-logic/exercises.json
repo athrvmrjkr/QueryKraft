@@ -1,0 +1,36 @@
+{
+  "lessonId": "01-filtering-and-null-logic",
+  "engine": "postgres",
+  "datasetName": "saas_orders_mini",
+  "setupSql": "CREATE TABLE orders (\n  order_id INT PRIMARY KEY,\n  customer_email TEXT NOT NULL,\n  status TEXT NOT NULL,\n  subtotal_cents INT NOT NULL,\n  discount_cents INT,\n  coupon_code TEXT,\n  created_at TIMESTAMPTZ NOT NULL\n);\n\nINSERT INTO orders (order_id, customer_email, status, subtotal_cents, discount_cents, coupon_code, created_at) VALUES\n  (101, 'maya@acme.io', 'paid', 12000, 2000, 'WELCOME10', '2026-11-01 09:15:00Z'),\n  (102, 'liam@orbit.dev', 'paid', 8500, NULL, NULL, '2026-11-02 14:30:00Z'),\n  (103, 'zara@nova.ai', 'refunded', 15000, 3000, 'VIP20', '2026-11-03 11:00:00Z'),\n  (104, 'noah@pulse.co', 'paid', 4900, 500, 'VIP20', '2026-11-04 17:45:00Z'),\n  (105, 'aria@kinetix.io', 'paid', 22000, NULL, NULL, '2026-11-05 08:20:00Z'),\n  (106, 'dev@vector.ai', 'pending', 9900, 1000, 'WELCOME10', '2026-11-06 19:10:00Z');",
+  "exercises": [
+    {
+      "id": "null-safe-filter",
+      "title": "Exclude a Coupon Without Dropping NULLs",
+      "difficulty": "beginner",
+      "prompt": "Return `order_id` and `customer_email` for all `'paid'` orders that did **not** use the `'WELCOME10'` coupon (including orders with no coupon at all). Sort by `order_id` ascending.",
+      "starterSql": "SELECT order_id, customer_email\nFROM orders\nWHERE status = 'paid'\n  -- Fix the coupon filter below\nORDER BY order_id ASC;",
+      "solutionSql": "SELECT order_id, customer_email\nFROM orders\nWHERE status = 'paid'\n  AND coupon_code IS DISTINCT FROM 'WELCOME10'\nORDER BY order_id ASC;",
+      "orderMatters": true,
+      "hints": [
+        "Remember: `coupon_code != 'WELCOME10'` silently skips rows where `coupon_code` is NULL.",
+        "In PostgreSQL, you can use `coupon_code IS DISTINCT FROM 'WELCOME10'` or `(coupon_code != 'WELCOME10' OR coupon_code IS NULL)`."
+      ],
+      "explanation": "`IS DISTINCT FROM` treats NULL as a comparable state, so NULL rows are properly included when checking for values different from `'WELCOME10'`."
+    },
+    {
+      "id": "coalesce-net-revenue",
+      "title": "Compute Net Cents Safely with COALESCE",
+      "difficulty": "beginner",
+      "prompt": "Return `order_id` and `net_cents` (`subtotal_cents - discount_cents`, treating missing discounts as `0`) for all `'paid'` orders, ordered by `net_cents` descending.",
+      "starterSql": "SELECT\n  order_id,\n  -- Compute net_cents safely\n  subtotal_cents AS net_cents\nFROM orders\nWHERE status = 'paid'\nORDER BY net_cents DESC;",
+      "solutionSql": "SELECT\n  order_id,\n  subtotal_cents - COALESCE(discount_cents, 0) AS net_cents\nFROM orders\nWHERE status = 'paid'\nORDER BY net_cents DESC;",
+      "orderMatters": true,
+      "hints": [
+        "Subtracting NULL from an integer yields NULL.",
+        "Wrap `discount_cents` in `COALESCE(discount_cents, 0)`."
+      ],
+      "explanation": "`COALESCE(discount_cents, 0)` converts NULL discounts to `0` so arithmetic never collapses into `NULL`."
+    }
+  ]
+}
